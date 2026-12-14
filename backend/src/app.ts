@@ -3,7 +3,6 @@ import express, {Request, Response, NextFunction} from 'express';
 import cors from 'cors';
 import {Prisma, PrismaClient, BookingStatus} from '@prisma/client';
 import {z} from 'zod';
-import {pool} from './db.js';
 
 export const prisma = new PrismaClient();
 const app = express();
@@ -50,7 +49,7 @@ function fail(res: Response, status: number, code: string, message: string) {
 
 app.get('/health', async (_req, res) => {
     try {
-        await pool.query('SELECT 1');
+        await prisma.$queryRaw`SELECT 1`;
         res.json({status: 'ok', database: 'ready'});
     } catch {
         res.status(503).json({status: 'ok', database: 'unavailable'});

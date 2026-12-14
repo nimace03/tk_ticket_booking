@@ -1,5 +1,4 @@
 import app, {prisma} from './app.js';
-import {pool} from './db.js';
 
 const port = Number(process.env.PORT ?? 3000);
 const server = app.listen(port, () => console.log(`ticket API listening on ${port}`));
@@ -7,7 +6,6 @@ const server = app.listen(port, () => console.log(`ticket API listening on ${por
 async function shutdown() {
     server.close(async () => {
         await prisma.$disconnect();
-        await pool.end();
         process.exit(0);
     });
 }
