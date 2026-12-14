@@ -1,0 +1,9 @@
+ALTER TABLE "Event"
+    ADD COLUMN "venue" TEXT NOT NULL DEFAULT '',
+    ADD COLUMN "location" TEXT NOT NULL DEFAULT '',
+    ADD COLUMN "description" TEXT NOT NULL DEFAULT '';
+
+ALTER TABLE "TicketTier"
+    ADD COLUMN "description" TEXT NOT NULL DEFAULT '',
+    ADD COLUMN "accent" TEXT NOT NULL DEFAULT 'mint';
+

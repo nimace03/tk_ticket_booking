@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Event {
+  id        String       @id @default(uuid())
+  name      String
+  startsAt  DateTime     @db.Timestamptz(3)
+  availableQuantity Int
+  venue     String
+  location  String
+  description String
+  createdAt DateTime     @default(now()) @db.Timestamptz(3)
+  tiers     TicketTier[]
+  bookings  Booking[]
+}
+
+model TicketTier {
+  id           String        @id @default(uuid())
+  eventId      String
+  name         String
+  description  String
+  priceCents   Int
+  currency     String        @default("USD")
+  accent       String
+  createdAt    DateTime      @default(now()) @db.Timestamptz(3)
+  event        Event         @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  inventory    Inventory?
+  bookingItems BookingItem[]
+
+  @@unique([eventId, name])
+  @@index([eventId])
+}
+
+model Inventory {
+  tierId            String     @id
+  totalQuantity     Int
+  availableQuantity Int
+  updatedAt         DateTime   @updatedAt @db.Timestamptz(3)
+  tier              TicketTier @relation(fields: [tierId], references: [id], onDelete: Cascade)
+
+  @@map("Inventory")
+}
+
+model Booking {
+  id                String          @id @default(uuid())
+  eventId           String
+  idempotencyKey    String          @unique
+  normalizedPayload String
+  status            BookingStatus
+  currency          String          @default("USD")
+  totalCents        Int
+  createdAt         DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt         DateTime        @updatedAt @db.Timestamptz(3)
+  event             Event           @relation(fields: [eventId], references: [id])
+  items             BookingItem[]
+  idempotency       IdempotencyKey?
+
+  @@index([eventId, createdAt])
+}
+
+model BookingItem {
+  id             String     @id @default(uuid())
+  bookingId      String
+  tierId         String
+  tierName       String
+  quantity       Int
+  unitPriceCents Int
+  currency       String     @default("USD")
+  lineTotalCents Int
+  createdAt      DateTime   @default(now()) @db.Timestamptz(3)
+  booking        Booking    @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  tier           TicketTier @relation(fields: [tierId], references: [id])
+
+  @@unique([bookingId, tierId])
+  @@index([bookingId])
+  @@index([tierId])
+}
+
+model IdempotencyKey {
+  id             String    @id @default(uuid())
+  key            String    @unique
+  requestHash    String
+  bookingId      String    @unique
+  responseStatus Int
+  responseBody   Json
+  createdAt      DateTime  @default(now()) @db.Timestamptz(3)
+  expiresAt      DateTime? @db.Timestamptz(3)
+  booking        Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+
+  @@map("IdempotencyKey")
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  FAILED
+}

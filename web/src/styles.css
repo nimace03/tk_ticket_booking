@@ -1,0 +1,671 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+    font-family: 'DM Sans', sans-serif;
+    color: #22201d;
+    background: #f4efe7;
+    font-synthesis: none
+}
+
+* {
+    box-sizing: border-box
+}
+
+html {
+    scroll-behavior: smooth
+}
+
+body {
+    margin: 0
+}
+
+.app-shell {
+    max-width: 1440px;
+    margin: auto;
+    background: #f4efe7;
+    overflow: hidden
+}
+
+.topbar {
+    height: 84px;
+    padding: 0 6.5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #d9d1c5
+}
+
+.brand {
+    font: 700 20px 'Space Grotesk';
+    color: #22201d;
+    text-decoration: none;
+    letter-spacing: -1px
+}
+
+.brand-mark {
+    display: inline-grid;
+    place-items: center;
+    background: #ed633e;
+    color: #f9e9de;
+    border-radius: 50%;
+    width: 25px;
+    height: 25px;
+    font-size: 16px;
+    margin-right: 6px
+}
+
+nav {
+    display: flex;
+    gap: 38px
+}
+
+nav a, .help-link {
+    font: 500 12px 'DM Mono';
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: #514c46;
+    text-decoration: none
+}
+
+.help-link span {
+    color: #ed633e;
+    font-size: 18px;
+    margin-left: 8px
+}
+
+.hero {
+    min-height: 535px;
+    padding: 76px 6.5% 0;
+    display: grid;
+    grid-template-columns:1fr 1fr;
+    gap: 30px
+}
+
+.eyebrow {
+    font: 500 11px 'DM Mono';
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: #ed633e;
+    margin: 0 0 18px
+}
+
+.hero h1 {
+    font: 600 clamp(52px, 6vw, 84px)/.94 'Space Grotesk';
+    letter-spacing: -5px;
+    margin: 0;
+    color: #272522
+}
+
+.hero h1 em, h2 em {
+    font-style: normal;
+    color: #ed633e
+}
+
+.hero-text {
+    max-width: 360px;
+    font-size: 17px;
+    line-height: 1.55;
+    color: #645e56;
+    margin: 27px 0 31px
+}
+
+.primary-button {
+    border: 0;
+    background: #ed633e;
+    color: white;
+    padding: 16px 20px;
+    font: 700 12px 'DM Mono';
+    letter-spacing: .04em;
+    cursor: pointer;
+    transition: transform .2s, background .2s
+}
+
+.primary-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    background: #d95433
+}
+
+.primary-button span {
+    font-size: 18px;
+    margin-left: 24px
+}
+
+.primary-button:disabled {
+    opacity: .45;
+    cursor: not-allowed
+}
+
+.hero-art {
+    position: relative;
+    min-height: 400px;
+    max-width: 550px;
+    margin: auto;
+    width: 100%;
+    background: #f5ad9d;
+    border-radius: 50% 50% 0 0;
+    overflow: hidden
+}
+
+.sun {
+    position: absolute;
+    top: 45px;
+    left: 18%;
+    color: #f7db80;
+    font-size: 31px
+}
+
+.arch {
+    position: absolute;
+    border-radius: 50% 50% 0 0;
+    border: 1px solid rgba(39, 37, 34, .18)
+}
+
+.arch-back {
+    width: 64%;
+    height: 65%;
+    left: 20%;
+    bottom: -13%;
+    background: #e87959
+}
+
+.arch-front {
+    width: 41%;
+    height: 43%;
+    left: 29.5%;
+    bottom: 0;
+    background: #f4efe7
+}
+
+.crowd {
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    width: 90%;
+    display: flex;
+    align-items: end;
+    justify-content: space-around
+}
+
+.crowd i {
+    display: block;
+    width: 62px;
+    height: 105px;
+    background: #ef704e;
+    border-radius: 50% 50% 0 0;
+    position: relative
+}
+
+.crowd i:nth-child(2n) {
+    height: 135px;
+    background: #423b37
+}
+
+.crowd i:nth-child(3n) {
+    height: 80px;
+    background: #f3cd68
+}
+
+.art-label {
+    position: absolute;
+    right: 12%;
+    top: 29%;
+    font: 500 11px/1.5 'DM Mono';
+    text-transform: uppercase;
+    color: #423b37;
+    transform: rotate(8deg)
+}
+
+.spark {
+    position: absolute;
+    color: #ed633e;
+    font-size: 20px
+}
+
+.spark-one {
+    top: 20%;
+    right: 17%
+}
+
+.spark-two {
+    top: 45%;
+    left: 11%
+}
+
+.event-strip {
+    padding: 19px 6.5%;
+    border-top: 1px solid #d9d1c5;
+    border-bottom: 1px solid #d9d1c5;
+    display: flex;
+    justify-content: space-between;
+    font: 11px 'DM Mono';
+    text-transform: uppercase;
+    letter-spacing: .03em;
+    color: #6f685f
+}
+
+.event-strip b {
+    color: #282521
+}
+
+.status-dot {
+    color: #ed633e
+}
+
+.booking-section {
+    padding: 82px 6.5% 100px
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 37px
+}
+
+.section-heading h2, .summary-heading h2 {
+    font: 600 49px/1 'Space Grotesk';
+    letter-spacing: -3px;
+    margin: 0
+}
+
+.section-heading > p {
+    font-size: 15px;
+    line-height: 1.5;
+    color: #70695f;
+    margin: 0 9% 0 0
+}
+
+.tier-grid {
+    display: grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap: 14px
+}
+
+.tier-card {
+    padding: 26px 26px 23px;
+    min-height: 229px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border: 1px solid #d8d0c4
+}
+
+.tier-card.coral {
+    background: #f6af9f
+}
+
+.tier-card.yellow {
+    background: #f2d36d
+}
+
+.tier-card.mint {
+    background: #b7d9c4
+}
+
+.tier-top, .tier-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center
+}
+
+.ticket-icon {
+    font-size: 26px
+}
+
+.availability {
+    font: 10px 'DM Mono';
+    text-transform: uppercase;
+    padding: 7px 9px;
+    border: 1px solid rgba(39, 37, 34, .25)
+}
+
+.tier-card h3 {
+    font: 600 31px 'Space Grotesk';
+    letter-spacing: -1.5px;
+    margin: 23px 0 4px
+}
+
+.tier-card p {
+    font-size: 13px;
+    color: #564e47;
+    margin: 0
+}
+
+.tier-bottom {
+    border-top: 1px solid rgba(39, 37, 34, .22);
+    padding-top: 17px;
+    margin-top: 22px
+}
+
+.tier-bottom strong {
+    font: 600 22px 'Space Grotesk'
+}
+
+.tier-bottom small {
+    font: 11px 'DM Mono';
+    font-weight: 400
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 13px
+}
+
+.quantity button {
+    border: 1px solid #38322c;
+    background: transparent;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer
+}
+
+.quantity button:disabled {
+    opacity: .3;
+    cursor: default
+}
+
+.quantity output {
+    font: 500 14px 'DM Mono';
+    min-width: 14px;
+    text-align: center
+}
+
+.summary-wrap {
+    max-width: 670px;
+    margin: 79px auto 0
+}
+
+.summary-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    margin-bottom: 25px
+}
+
+.summary-heading > div {
+    display: flex;
+    align-items: center;
+    gap: 16px
+}
+
+.step {
+    font: 11px 'DM Mono';
+    color: #ed633e
+}
+
+.secure {
+    font: 10px 'DM Mono';
+    text-transform: uppercase;
+    color: #777067
+}
+
+.empty-summary, .summary-items {
+    border-top: 1px solid #cfc6ba;
+    border-bottom: 1px solid #cfc6ba
+}
+
+.empty-summary {
+    padding: 27px 0;
+    color: #81786e;
+    font-size: 14px
+}
+
+.summary-row, .summary-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0
+}
+
+.summary-row span {
+    display: flex;
+    gap: 18px
+}
+
+.summary-row b, .summary-row strong, .summary-total strong {
+    font: 500 13px 'DM Mono'
+}
+
+.summary-row small {
+    font: 12px 'DM Mono';
+    color: #827a70
+}
+
+.summary-total {
+    border-top: 1px solid #cfc6ba;
+    margin-top: 5px;
+    padding-top: 20px
+}
+
+.summary-total span {
+    font: 600 18px 'Space Grotesk'
+}
+
+.summary-total strong {
+    font-size: 18px
+}
+
+.checkout-button {
+    width: 100%;
+    margin-top: 21px
+}
+
+.fine-print {
+    text-align: center;
+    color: #938a80;
+    font: 10px 'DM Mono';
+    margin: 13px 0
+}
+
+.inline-error {
+    color: #b5412c;
+    font-size: 13px;
+    text-align: center
+}
+
+.state-card {
+    text-align: center;
+    padding: 50px;
+    border: 1px solid #d8d0c4;
+    color: #70695f
+}
+
+.error-card {
+    color: #b5412c
+}
+
+.error-card button {
+    display: block;
+    margin: 18px auto 0;
+    border: 0;
+    background: transparent;
+    color: #ed633e;
+    font: 500 12px 'DM Mono';
+    text-decoration: underline;
+    cursor: pointer
+}
+
+footer {
+    border-top: 1px solid #d9d1c5;
+    padding: 27px 6.5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font: 10px 'DM Mono';
+    text-transform: uppercase;
+    color: #827a70
+}
+
+footer .brand {
+    font-size: 16px;
+    color: #272522
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(39, 37, 34, .5);
+    display: grid;
+    place-items: center;
+    padding: 20px;
+    z-index: 2
+}
+
+.confirmation {
+    max-width: 480px;
+    width: 100%;
+    background: #f4efe7;
+    padding: 42px;
+    text-align: center;
+    box-shadow: 0 18px 70px rgba(0, 0, 0, .18)
+}
+
+.success-icon {
+    margin: 0 auto 20px;
+    width: 50px;
+    height: 50px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #b7d9c4;
+    color: #27553b;
+    font-size: 27px
+}
+
+.confirmation h2 {
+    font: 600 40px 'Space Grotesk';
+    letter-spacing: -2px;
+    margin: 0
+}
+
+.confirmation > p:not(.eyebrow) {
+    color: #70695f;
+    font-size: 14px;
+    line-height: 1.5
+}
+
+.reference {
+    background: #e9e1d6;
+    padding: 14px;
+    margin: 24px 0;
+    font: 11px 'DM Mono'
+}
+
+.reference span {
+    display: block;
+    color: #827a70;
+    margin-bottom: 5px
+}
+
+.reference b {
+    font-size: 16px;
+    color: #ed633e
+}
+
+.confirmation-details {
+    text-align: left;
+    border-top: 1px solid #cfc6ba;
+    margin-bottom: 23px
+}
+
+.confirmation-details div {
+    display: flex;
+    justify-content: space-between;
+    padding: 11px 0;
+    border-bottom: 1px solid #cfc6ba;
+    font: 12px 'DM Mono'
+}
+
+.confirmation-details div:last-child {
+    font-family: 'Space Grotesk';
+    font-size: 16px
+}
+
+.confirmation .primary-button {
+    width: 100%
+}
+
+@media (max-width: 700px) {
+    .topbar {
+        height: 68px;
+        padding: 0 6%
+    }
+
+    nav {
+        display: none
+    }
+
+    .hero {
+        display: block;
+        padding: 55px 6% 0
+    }
+
+    .hero h1 {
+        font-size: 55px;
+        letter-spacing: -3px
+    }
+
+    .hero-art {
+        margin-top: 50px;
+        min-height: 290px
+    }
+
+    .event-strip {
+        padding: 16px 6%;
+        display: block;
+        line-height: 2
+    }
+
+    .event-strip span {
+        display: block
+    }
+
+    .booking-section {
+        padding: 58px 6% 75px
+    }
+
+    .section-heading {
+        display: block
+    }
+
+    .section-heading h2, .summary-heading h2 {
+        font-size: 42px
+    }
+
+    .section-heading > p {
+        margin: 18px 0 0
+    }
+
+    .tier-grid {
+        grid-template-columns:1fr
+    }
+
+    .summary-wrap {
+        margin-top: 60px
+    }
+
+    .summary-heading {
+        align-items: start
+    }
+
+    .secure {
+        font-size: 9px
+    }
+
+    footer {
+        display: block;
+        padding: 24px 6%;
+        line-height: 2.5
+    }
+
+    footer span {
+        display: block
+    }
+
+    .confirmation {
+        padding: 32px 23px
+    }
+}
